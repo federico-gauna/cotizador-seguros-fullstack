@@ -52,8 +52,27 @@ public class SecurityConfig {
                     "/index.html",
                     "/estilos.css",
                     "/planes.js",
+                    "/login.html",
+                    "/registro.html",
+                    "/auth.css",
+                    "/auth.js",
                     "/api/plan"
                 ).permitAll()
+                //GET permitido para admin
+                .requestMatchers(HttpMethod.GET,
+                    "/api/usuarios/**"
+                ).hasRole("ADMIN")
+                //POST permitido para Admin
+                .requestMatchers(HttpMethod.POST,
+                    "/api/usuarios/**"
+                ).hasRole("ADMIN") 
+                //PUT permitido para Admin
+                .requestMatchers(HttpMethod.PUT,
+                    "/api/usuarios/**"
+                ).hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE,
+                    "/api/usuarios/**"
+                ).hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(

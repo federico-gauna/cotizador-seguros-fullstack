@@ -6,8 +6,9 @@ import java.util.Date;
 import javax.crypto.SecretKey;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
+
+import com.seguros.cotizador.model.entity.UsuarioDetails;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -28,10 +29,10 @@ public class JwtService {
         //construye el objeto secretKey
         return Keys.hmacShaKeyFor(keyBytes);
     }
-    public String generateToken(UserDetails userDetails){
+    public String generateToken(Long id){
         return Jwts.builder()
                     //configura subject con userName(email)
-                    .subject(userDetails.getUsername())
+                    .subject(id.toString())
                     //tiempo actual
                     .issuedAt(new Date(System.currentTimeMillis()))
                     //configura expiracion
@@ -54,8 +55,8 @@ public class JwtService {
                 .getPayload();
     }
 
-    public String extractUsername(String token){
-        return extractAllClaims(token).getSubject();
+    public Long extractId(String token) {
+    return Long.valueOf(extractAllClaims(token).getSubject());
     }
     private Date extractExpiration(String token){
         return extractAllClaims(token).getExpiration();
@@ -66,12 +67,9 @@ public class JwtService {
         return fechaDeVencimiento.before(fechaActual);
     }
 
-    public boolean isTokenValid(String token, UserDetails userDetails){
-        String email = extractUsername(token);
-        if(userDetails.getUsername().equals(email)){
-            return !isTokenExpired(token);
-        }else{
-            return false;
-        }
-    }
+    public boolean isTokenValid(String token, UsuarioDetails userDetails) {
+    Long id = extractId(token);
+
+    return userDetails.getId().equals(id) && !isTokenExpired(token);
+}
 }

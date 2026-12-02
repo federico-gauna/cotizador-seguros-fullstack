@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101015">
+  <title>Iniciar sesión · Cotizador de seguros</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <link rel="stylesheet" href="/auth.css">
+  <script src="/auth.js" defer></script>
+</head>
+<body class="auth-page login-page">
+<nav class="auth-nav" aria-label="Navegación principal"><a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">◇</span> COTIZADOR<span class="brand-detail">DE SEGUROS</span></a><a class="back-link" href="/">Ver planes <span aria-hidden="true">↗</span></a></nav>
+<main class="auth-layout">
+  <section class="auth-card login-card" aria-labelledby="auth-title">
+    <p class="eyebrow">SU PRÓXIMO PASO</p>
+    <h1 id="auth-title">Qué bueno<br>tenerlo de vuelta.</h1>
+    <p class="auth-intro">Ingrese a su cuenta para continuar.</p>
+    <form id="auth-form" data-mode="login">
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username" maxlength="100" placeholder="usted@ejemplo.com"></div>
+      <div class="field full-width"><label for="password">Contraseña</label><div class="password-field"><input id="password" name="password" type="password" required minlength="8" autocomplete="current-password" aria-describedby="password-help"><button class="password-toggle" type="button" aria-controls="password" aria-pressed="false">Mostrar</button></div><small id="password-help">Mínimo 8 caracteres.</small></div>
+      <p id="form-message" class="form-message" role="status" aria-live="polite" tabindex="-1" hidden></p>
+      <button class="primary-button" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="switch-form">¿Todavía no tiene una cuenta? <a href="/registro.html">Regístrese aquí</a></p>
+  </section>
+  <aside class="auth-atmosphere" aria-label="Su próximo camino empieza aquí">
+    <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="orbit orbit-three" aria-hidden="true"></div>
+    <div class="atmosphere-copy"><span class="eyebrow">UN CAMINO, MUCHAS POSIBILIDADES</span><p>Su próximo camino<br>empieza <em>aquí.</em></p><span>Encuentre una cobertura para acompañarlo.</span></div>
+  </aside>
+</main>
+<footer class="auth-footer">Cotizador de seguros <span>Proyecto de demostración</span></footer>
+</body></html>

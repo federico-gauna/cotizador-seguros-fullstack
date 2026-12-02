@@ -5,11 +5,11 @@ import java.io.IOException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.seguros.cotizador.model.entity.UsuarioDetails;
 import com.seguros.cotizador.service.JwtService;
 import com.seguros.cotizador.service.UserDetailsServiceImpl;
 
@@ -50,10 +50,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String jwt = authHeader.substring(7);
         try {
             //extraigo el subject de los claims del jwt
-            String email = jwtService.extractUsername(jwt);
-            if(email != null &&
+            Long id = jwtService.extractId(jwt);
+            if(id != null &&
                     SecurityContextHolder.getContext().getAuthentication() == null){
-                UserDetails user = userDetailsService.loadUserByUsername(email);
+                UsuarioDetails user = userDetailsService.loadUserById(id);
                 if(jwtService.isTokenValid(jwt, user)){
                     UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                     SecurityContextHolder

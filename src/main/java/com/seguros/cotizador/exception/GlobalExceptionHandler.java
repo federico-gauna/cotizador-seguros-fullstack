@@ -11,11 +11,11 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @ControllerAdvice 
 public class GlobalExceptionHandler {
-    @ExceptionHandler(RecursoDuplicadoException.class)
-    public ResponseEntity<ErrorResponse> recursoDuplicado(
-            RecursoDuplicadoException exception,
-            HttpServletRequest request
-    ){
+        @ExceptionHandler(RecursoDuplicadoException.class)
+        public ResponseEntity<ErrorResponse> recursoDuplicado(
+                RecursoDuplicadoException exception,
+                HttpServletRequest request
+        ){
         String message = exception.getMessage();
         String path = request.getRequestURI();
 
@@ -30,5 +30,26 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(errorResponse.getStatus())
                 .body(errorResponse);
-    }
+        }
+
+        @ExceptionHandler(RecursoNoEncontradoException.class)
+        public ResponseEntity<ErrorResponse> recursoNoEncontrado(
+                RecursoNoEncontradoException exception,
+                HttpServletRequest request
+        ){
+        String message = exception.getMessage();
+        String path = request.getRequestURI();
+
+        ErrorResponse errorResponse = new ErrorResponse();
+
+        errorResponse.setTimestamp(LocalDateTime.now());
+        errorResponse.setStatus(HttpStatus.NOT_FOUND.value());
+        errorResponse.setError(HttpStatus.NOT_FOUND.getReasonPhrase());
+        errorResponse.setMessage(message);
+        errorResponse.setPath(path);
+
+        return ResponseEntity
+                .status(errorResponse.getStatus())
+                .body(errorResponse);
+        }
 }

@@ -5,7 +5,6 @@ import java.util.Optional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +15,7 @@ import com.seguros.cotizador.model.dto.RegisterRequestDto;
 import com.seguros.cotizador.model.dto.RegisterResponseDto;
 import com.seguros.cotizador.model.entity.Rol;
 import com.seguros.cotizador.model.entity.Usuario;
+import com.seguros.cotizador.model.entity.UsuarioDetails;
 import com.seguros.cotizador.repository.UsuarioRepository;
 
 @Service 
@@ -68,8 +68,8 @@ public class AuthService {
                 new UsernamePasswordAuthenticationToken(requestDto.getEmail(), requestDto.getPassword());
 
         Authentication authentication = authenticationManager.authenticate(authenticationToken);
-        UserDetails usuarioEncontrado = (UserDetails) authentication.getPrincipal();
-        String token = jwtService.generateToken(usuarioEncontrado);
+        UsuarioDetails usuarioEncontrado = (UsuarioDetails) authentication.getPrincipal();
+        String token = jwtService.generateToken(usuarioEncontrado.getId());
 
         LoginResponseDto responseDTO = new LoginResponseDto();
         responseDTO.setToken(token);

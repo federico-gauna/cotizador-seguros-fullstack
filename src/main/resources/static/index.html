@@ -5,9 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planes disponibles</title>
     <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="auth.css">
+    <script src="auth.js" defer></script>
 </head>
 <body>
     <main>
+        <nav class="plans-nav" aria-label="Cuenta"><a id="account-link" href="/login.html">Iniciar sesión →</a><button id="logout-button" type="button" hidden>Cerrar sesión</button></nav>
+        <p id="session-notice" class="session-notice" role="status" hidden>Sesión iniciada. Bienvenido a su cuenta.</p>
         <header>
             <p class="eyebrow">Cotizador de seguros</p>
             <h1>Planes disponibles</h1>
